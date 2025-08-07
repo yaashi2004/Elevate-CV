@@ -313,21 +313,7 @@ npm run deploy       # Build and prepare for deployment
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Support
 
-For support, email support@elevatecv.com or create an issue in the repository.
-
-## 🗺️ Roadmap
-
-- [ ] Integration with real AI services (OpenAI, Claude, etc.)
-- [ ] Resume template library
-- [ ] Export functionality
-- [ ] Team collaboration features
-- [ ] Advanced analytics dashboard
-- [ ] Multi-language support
-- [ ] API for third-party integrations
-- [ ] Resume comparison tools
-- [ ] Job matching recommendations
 
 ## 🙏 Acknowledgments
 
