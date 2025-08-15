@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '@/lib/store';
 import { FileText, Eye, EyeOff, ArrowLeft } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 const AuthPage = () => {
   const { signIn, signUp, setCurrentView, isLoading } = useStore();
@@ -30,16 +31,19 @@ const AuthPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-secondary-50 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-secondary-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        {/* Back to landing */}
-        <button
-          onClick={() => setCurrentView('landing')}
-          className="flex items-center text-gray-600 hover:text-gray-900 mb-8"
-        >
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Back to Home
-        </button>
+        {/* Header with theme toggle */}
+        <div className="flex items-center justify-between mb-8">
+          <button
+            onClick={() => setCurrentView('landing')}
+            className="flex items-center text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Home
+          </button>
+          <ThemeToggle size="sm" />
+        </div>
 
         {/* Auth Card */}
         <div className="card p-8">
@@ -50,10 +54,10 @@ const AuthPage = () => {
                 <FileText className="h-6 w-6 text-white" />
               </div>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 mb-2">
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
               {isSignUp ? 'Create Account' : 'Welcome Back'}
             </h1>
-            <p className="text-gray-600">
+            <p className="text-gray-600 dark:text-gray-300">
               {isSignUp 
                 ? 'Sign up to start analyzing your resume' 
                 : 'Sign in to continue your journey'
@@ -65,7 +69,7 @@ const AuthPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {isSignUp && (
               <div>
-                <label htmlFor="displayName" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="displayName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Full Name
                 </label>
                 <input
@@ -82,7 +86,7 @@ const AuthPage = () => {
             )}
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Email Address
               </label>
               <input
@@ -98,7 +102,7 @@ const AuthPage = () => {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Password
               </label>
               <div className="relative">
@@ -115,7 +119,7 @@ const AuthPage = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -140,15 +144,15 @@ const AuthPage = () => {
 
           {/* Toggle */}
           <div className="mt-6 text-center">
-            <p className="text-gray-600">
+            <p className="text-gray-600 dark:text-gray-300">
               {isSignUp ? 'Already have an account?' : "Don't have an account?"}
-                             <button
-                 onClick={() => {
-                   setIsSignUp(!isSignUp);
-                   setFormData({ email: '', password: '', displayName: '' });
-                 }}
-                 className="ml-1 text-primary-600 hover:text-primary-700 font-medium"
-               >
+              <button
+                onClick={() => {
+                  setIsSignUp(!isSignUp);
+                  setFormData({ email: '', password: '', displayName: '' });
+                }}
+                className="ml-1 text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
+              >
                 {isSignUp ? 'Sign In' : 'Sign Up'}
               </button>
             </p>

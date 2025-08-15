@@ -3,6 +3,7 @@ import { useStore } from '@/lib/store';
 import { FileText, Upload, ArrowLeft, Building, Briefcase, File } from 'lucide-react';
 import FileUploader from './FileUploader';
 import LoadingSpinner from './LoadingSpinner';
+import ThemeToggle from './ThemeToggle';
 
 const UploadPage = () => {
   const { uploadResume, setCurrentView, isLoading, addNotification } = useStore();
@@ -44,9 +45,9 @@ const UploadPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Navigation */}
-      <nav className="bg-white shadow-sm border-b">
+      <nav className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
@@ -56,13 +57,16 @@ const UploadPage = () => {
               <span className="text-xl font-bold gradient-text">ElevateCV</span>
             </div>
             
-            <button
-              onClick={() => setCurrentView('dashboard')}
-              className="btn-outline"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Dashboard
-            </button>
+            <div className="flex items-center space-x-4">
+              <ThemeToggle size="sm" />
+              <button
+                onClick={() => setCurrentView('dashboard')}
+                className="btn-outline"
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to Dashboard
+              </button>
+            </div>
           </div>
         </div>
       </nav>
@@ -71,10 +75,10 @@ const UploadPage = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
             Upload Your Resume
           </h1>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-gray-600 dark:text-gray-300">
             Get AI-powered analysis and ATS compatibility feedback for your resume.
           </p>
         </div>
@@ -84,22 +88,22 @@ const UploadPage = () => {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* File Upload */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Resume File (PDF)
               </label>
               <FileUploader onFileSelect={handleFileSelect} />
               {file && (
-                <div className="mt-3 flex items-center space-x-2 text-sm text-gray-600">
+                <div className="mt-3 flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300">
                   <File className="h-4 w-4" />
                   <span>{file.name}</span>
-                  <span className="text-gray-400">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                  <span className="text-gray-400 dark:text-gray-500">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
                 </div>
               )}
             </div>
 
             {/* Job Details */}
             <div>
-              <label htmlFor="jobDetails" className="block text-sm font-medium text-gray-700 mb-2">
+              <label htmlFor="jobDetails" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Job Details
               </label>
               <textarea
@@ -112,7 +116,7 @@ const UploadPage = () => {
                 className="textarea"
                 placeholder="Paste the job description, company name, and job title here for targeted feedback..."
               />
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                 Providing job details helps us give you more specific and relevant feedback.
               </p>
             </div>
@@ -142,24 +146,24 @@ const UploadPage = () => {
 
         {/* Tips */}
         <div className="mt-8 card p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
             Tips for Best Results
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600 dark:text-gray-300">
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>Use a PDF format for your resume</span>
             </div>
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>Include the complete job description for targeted feedback</span>
             </div>
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>Ensure your resume is up-to-date and well-formatted</span>
             </div>
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>Our AI will analyze ATS compatibility and provide improvement tips</span>
             </div>
           </div>

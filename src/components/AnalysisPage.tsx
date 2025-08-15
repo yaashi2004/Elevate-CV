@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useStore } from '@/lib/store';
 import { FileText, ArrowLeft, Brain, BarChart3, CheckCircle } from 'lucide-react';
 import LoadingSpinner from './LoadingSpinner';
+import ThemeToggle from './ThemeToggle';
 
 const AnalysisPage = () => {
   const { currentResume, setCurrentView } = useStore();
@@ -42,9 +43,9 @@ const AnalysisPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Navigation */}
-      <nav className="bg-white shadow-sm border-b">
+      <nav className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
@@ -54,13 +55,16 @@ const AnalysisPage = () => {
               <span className="text-xl font-bold gradient-text">ElevateCV</span>
             </div>
             
-            <button
-              onClick={() => setCurrentView('dashboard')}
-              className="btn-outline"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Dashboard
-            </button>
+            <div className="flex items-center space-x-4">
+              <ThemeToggle size="sm" />
+              <button
+                onClick={() => setCurrentView('dashboard')}
+                className="btn-outline"
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to Dashboard
+              </button>
+            </div>
           </div>
         </div>
       </nav>
@@ -69,10 +73,10 @@ const AnalysisPage = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
             Analyzing Your Resume
           </h1>
-          <p className="text-lg text-gray-600">
+          <p className="text-lg text-gray-600 dark:text-gray-300">
             Our AI is evaluating your resume for ATS compatibility and providing detailed feedback.
           </p>
         </div>
@@ -83,7 +87,7 @@ const AnalysisPage = () => {
           <div className="lg:order-1">
             <div className="card p-6">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-semibold text-gray-900">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                   Resume Preview
                 </h3>
                 {currentResume?.fileUrl && (
@@ -97,7 +101,7 @@ const AnalysisPage = () => {
                 )}
               </div>
               {currentResume?.fileUrl ? (
-                <div className="border rounded-lg overflow-hidden">
+                <div className="border border-gray-200 dark:border-gray-600 rounded-lg overflow-hidden">
                   <iframe
                     src={currentResume.fileUrl}
                     className="w-full h-96"
@@ -105,8 +109,8 @@ const AnalysisPage = () => {
                   />
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-500">
-                  <FileText className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                  <FileText className="h-12 w-12 mx-auto mb-4 text-gray-300 dark:text-gray-600" />
                   <p>Resume preview not available</p>
                 </div>
               )}
@@ -124,8 +128,8 @@ const AnalysisPage = () => {
                 <div className={`
                   flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center
                   ${step.completed 
-                    ? 'bg-green-100 text-green-600' 
-                    : 'bg-gray-100 text-gray-400'
+                    ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' 
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500'
                   }
                 `}>
                   {step.completed ? (
@@ -135,10 +139,10 @@ const AnalysisPage = () => {
                   )}
                 </div>
                 <div className="flex-1">
-                  <h3 className={`font-medium ${step.completed ? 'text-gray-900' : 'text-gray-700'}`}>
+                  <h3 className={`font-medium ${step.completed ? 'text-gray-900 dark:text-gray-100' : 'text-gray-700 dark:text-gray-300'}`}>
                     {step.title}
                   </h3>
-                  <p className={`text-sm ${step.completed ? 'text-gray-600' : 'text-gray-500'}`}>
+                  <p className={`text-sm ${step.completed ? 'text-gray-600 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}`}>
                     {step.description}
                   </p>
                 </div>
@@ -154,9 +158,9 @@ const AnalysisPage = () => {
 
         {/* Current Status */}
         <div className="text-center">
-          <div className="inline-flex items-center space-x-2 text-gray-600">
+          <div className="inline-flex items-center space-x-2 text-gray-600 dark:text-gray-300">
             <div className="animate-pulse-slow">
-              <Brain className="h-5 w-5 text-primary-600" />
+              <Brain className="h-5 w-5 text-primary-600 dark:text-primary-400" />
             </div>
             <span className="text-lg">
               {currentResume?.feedback 
@@ -174,24 +178,24 @@ const AnalysisPage = () => {
 
         {/* Tips - Full Width */}
         <div className="mt-12 card p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
             What We're Analyzing
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600 dark:text-gray-300">
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>ATS compatibility and keyword optimization</span>
             </div>
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>Content relevance and impact</span>
             </div>
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>Structure and formatting</span>
             </div>
             <div className="flex items-start space-x-2">
-              <div className="w-2 h-2 bg-primary-600 rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-primary-600 dark:bg-primary-400 rounded-full mt-2 flex-shrink-0"></div>
               <span>Skills alignment with job requirements</span>
             </div>
           </div>

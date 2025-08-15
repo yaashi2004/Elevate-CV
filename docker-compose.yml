@@ -39,3 +39,5 @@ services:
       - NODE_ENV=development
       - CHOKIDAR_USEPOLLING=true
     command: npm run dev -- --host 0.0.0.0 --watch
+
+

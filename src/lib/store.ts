@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { supabase } from './supabase';
 import { User, Resume, Feedback } from '@/types';
+import { validatePDFFile, getMobileUploadErrorMessage } from './mobileUtils';
 import { generateUUID } from './utils';
 
 interface AuthState {
@@ -248,17 +249,48 @@ export const useStore = create<Store>((set, get) => ({
 
     set({ isLoading: true, error: null });
     
+    // Enhanced file validation using mobile utilities
+    const validation = validatePDFFile(file);
+    if (!validation.isValid) {
+      const errorMessage = getMobileUploadErrorMessage(validation.error || 'Invalid file');
+      throw new Error(errorMessage);
+    }
+    
     try {
       const resumeId = generateUUID();
       const fileName = `${resumeId}_${file.name}`;
       const filePath = `${user.id}/${fileName}`;
 
-      // Upload file to Supabase Storage
-      const { error: uploadError } = await supabase.storage
-        .from('resumes')
-        .upload(filePath, file);
+      // Upload file to Supabase Storage with retry logic for mobile
+      let uploadError = null;
+      let retryCount = 0;
+      const maxRetries = 3;
+      
+      while (retryCount < maxRetries) {
+        const { error } = await supabase.storage
+          .from('resumes')
+          .upload(filePath, file, {
+            cacheControl: '3600',
+            upsert: false
+          });
+        
+        if (!error) {
+          break;
+        }
+        
+        uploadError = error;
+        retryCount++;
+        
+        // Wait before retry (exponential backoff)
+        if (retryCount < maxRetries) {
+          await new Promise(resolve => setTimeout(resolve, 1000 * retryCount));
+        }
+      }
 
-      if (uploadError) throw uploadError;
+      if (uploadError) {
+        console.error('Upload failed after retries:', uploadError);
+        throw new Error(`Upload failed: ${uploadError.message}`);
+      }
 
       // Get file URL
       const { data: { publicUrl } } = supabase.storage

@@ -33,14 +33,14 @@ const ResumeCard = ({ resume }: ResumeCardProps) => {
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
-            <FileText className="h-5 w-5 text-primary-600" />
+          <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <FileText className="h-5 w-5 text-primary-600 dark:text-primary-400" />
           </div>
           <div>
-            <h3 className="font-semibold text-gray-900 truncate">
+            <h3 className="font-semibold text-gray-900 dark:text-gray-100 truncate">
               {resume.fileName}
             </h3>
-            <p className="text-sm text-gray-600 flex items-center">
+            <p className="text-sm text-gray-600 dark:text-gray-300 flex items-center">
               <Building className="h-3 w-3 mr-1" />
               Resume Analysis
             </p>
@@ -50,14 +50,14 @@ const ResumeCard = ({ resume }: ResumeCardProps) => {
         <div className="flex items-center space-x-2">
           <button
             onClick={handleView}
-            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
             title="View Resume"
           >
             <Eye className="h-4 w-4" />
           </button>
           <button
             onClick={handleDelete}
-            className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            className="p-2 text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
             title="Delete Resume"
           >
             <Trash2 className="h-4 w-4" />
@@ -67,11 +67,11 @@ const ResumeCard = ({ resume }: ResumeCardProps) => {
 
       {/* Details */}
       <div className="space-y-2 mb-4">
-        <div className="flex items-center text-sm text-gray-600">
+        <div className="flex items-center text-sm text-gray-600 dark:text-gray-300">
           <Briefcase className="h-3 w-3 mr-2" />
           <span className="truncate">Resume Analysis</span>
         </div>
-        <div className="flex items-center text-sm text-gray-600">
+        <div className="flex items-center text-sm text-gray-600 dark:text-gray-300">
           <Calendar className="h-3 w-3 mr-2" />
           <span>Uploaded {formatDate(resume.createdAt)}</span>
         </div>
@@ -79,13 +79,13 @@ const ResumeCard = ({ resume }: ResumeCardProps) => {
 
       {/* Score */}
       {resume.feedback && (
-        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-          <span className="text-sm font-medium text-gray-700">Overall Score</span>
+        <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Overall Score</span>
           <div className="flex items-center space-x-2">
             <div className={`text-lg font-bold ${getScoreColor(overallScore)}`}>
               {overallScore}%
             </div>
-            <div className="w-12 h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div className="w-12 h-2 bg-gray-200 dark:bg-gray-600 rounded-full overflow-hidden">
               <div 
                 className={`h-full rounded-full ${
                   overallScore >= 80 ? 'bg-green-500' : 
@@ -103,12 +103,12 @@ const ResumeCard = ({ resume }: ResumeCardProps) => {
         {resume.feedback ? (
           <div className="flex items-center text-sm">
             <div className="w-2 h-2 bg-green-500 rounded-full mr-2" />
-            <span className="text-green-700 font-medium">Analysis Complete</span>
+            <span className="text-green-700 dark:text-green-400 font-medium">Analysis Complete</span>
           </div>
         ) : (
           <div className="flex items-center text-sm">
             <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2" />
-            <span className="text-yellow-700 font-medium">Pending Analysis</span>
+            <span className="text-yellow-700 dark:text-yellow-400 font-medium">Pending Analysis</span>
           </div>
         )}
       </div>
